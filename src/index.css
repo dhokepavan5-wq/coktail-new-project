@@ -1,0 +1,160 @@
+/* ===== GLOBAL ===== */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+
+  /* sunset gradient background */
+  background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 40%, #fad0c4 60%, #a18cd1 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
+/* page wrapper */
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding: 40px 20px;
+  align-items: center;
+}
+
+/* ===== CARD ===== */
+.main {
+  width: 700px;
+  max-width: 95%;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+  border-radius: 25px;
+
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* soft glowing border */
+.main::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  background: linear-gradient(45deg, #ff6a00, #ee0979, #7f00ff, #00c6ff);
+  z-index: -1;
+  filter: blur(25px);
+  opacity: 0.3;
+}
+
+/* ===== IMAGE SECTION ===== */
+.container1 {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 18px;
+  padding: 15px;
+  text-align: center;
+}
+
+.img {
+  width: 100%;
+  max-width: 220px;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease;
+}
+
+.container1:hover .img {
+  transform: scale(1.08) rotate(1deg);
+}
+
+h2 {
+  margin: 12px 0 5px;
+  font-size: 20px;
+  color: #3b0764;
+  font-weight: 700;
+}
+
+/* ===== BUTTON ===== */
+.toggleBtn {
+  margin-top: 10px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+
+  background: linear-gradient(135deg, #ff6a00, #ee0979);
+  color: white;
+  font-weight: 600;
+
+  transition: 0.3s ease;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+.toggleBtn:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #7f00ff, #e100ff);
+}
+
+/* ===== INFO SECTION ===== */
+.container2 {
+  flex: 1;
+  opacity: 0;
+  transform: translateX(40px);
+  pointer-events: none;
+  transition: all 0.4s ease;
+}
+
+.Drinkinfo {
+  background: rgba(255, 255, 255, 0.35);
+  padding: 15px;
+  border-radius: 18px;
+
+  border-left: 5px solid #ff6a00;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.Drinkinfo h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: #4c1d95;
+}
+
+.Drinkinfo p {
+  margin: 6px 0;
+  font-size: 14px;
+  color: #1f2937;
+  line-height: 1.5;
+}
+
+/* OPEN STATE */
+.main.open .container2 {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+/* hover lift */
+.main:hover {
+  transform: translateY(-5px);
+}
+
+/* responsive */
+@media (max-width: 768px) {
+  .main {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .container2 {
+    transform: translateY(20px);
+  }
+
+  .main.open .container2 {
+    transform: translateY(0);
+  }
+}
